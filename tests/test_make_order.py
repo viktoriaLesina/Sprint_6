@@ -1,16 +1,9 @@
 import pytest
 
+from data import FIRST_ORDER_DATA, SECOND_ORDER_DATA
+from locators.main_page_locators import MainPageLocators
 from pages.main_page import MainPage
 from pages.order_page import OrderPage
-from locators.main_page_locators import MainPageLocators
-from locators.order_page_locators import OrderPageLocators
-from data import FIRST_ORDER_DATA, SECOND_ORDER_DATA
-import pytest
-
-from pages.main_page import MainPage
-from pages.order_page import OrderPage
-from locators.main_page_locators import MainPageLocators
-from data import FIRST_ORDER_DATA, SECOND_ORDER_DATA
 
 
 class TestOrderPage:
@@ -38,6 +31,4 @@ class TestOrderPage:
         order_page.fill_second_order_form(order_data)
         order_page.wait_for_success_order()
 
-        assert order_page.driver.find_element(
-            *OrderPageLocators.SUCCESS_ORDER_TITLE
-        ).is_displayed()
+        assert order_page.is_success_order_displayed()

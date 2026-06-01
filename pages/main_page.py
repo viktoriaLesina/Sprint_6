@@ -1,39 +1,32 @@
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
+import allure
 
-from locators.main_page_locators import MainPageLocators
 from config import MAIN_PAGE_URL
+from locators.main_page_locators import MainPageLocators
+from pages.base_page import BasePage
 
-class MainPage:
-    def __init__(self,driver):
-        self.driver = driver
 
+class MainPage(BasePage):
+
+    @allure.step("Открыть главную страницу")
     def go_to_main_page(self):
-        self.driver.get(MAIN_PAGE_URL)
+        self.open_page(MAIN_PAGE_URL)
 
-    def wait_for_visibility(self, locator):
-        WebDriverWait(self.driver, 10).until(
-            EC.visibility_of_element_located(locator)
-        )
-
+    @allure.step("Кликнуть по кнопке заказа в хедере")
     def click_header_order_button(self):
-        self.driver.find_element(*MainPageLocators.HEADER_ORDER_BUTTON).click()
+        self.click_element(MainPageLocators.HEADER_ORDER_BUTTON)
 
+    @allure.step("Кликнуть по кнопке заказа внизу страницы")
     def click_main_order_button(self):
-        self.driver.find_element(*MainPageLocators.MAIN_ORDER_BUTTON).click()
+        self.click_element(MainPageLocators.MAIN_ORDER_BUTTON)
 
-    def scroll_to_element(self, locator):
-        element = self.driver.find_element(*locator)
-
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView();",
-            element
-        )
+    @allure.step("Кликнуть по вопросу в FAQ")
     def click_question(self, question_locator):
-        self.driver.find_element(*question_locator).click()
+        self.click_element(question_locator)
 
+    @allure.step("Получить текст ответа в FAQ")
     def get_answer_text(self, answer_locator):
-        return self.driver.find_element(*answer_locator).text
+        return self.get_text(answer_locator)
 
+    @allure.step("Кликнуть по кнопке заказа")
     def click_order_button(self, locator):
-        self.driver.find_element(*locator).click()
+        self.click_element(locator)
